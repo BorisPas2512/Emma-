@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ma notif préférée 💌</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        .handwritten {
+            font-family: 'Dancing Script', cursive;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-[#fff5f7] flex items-center justify-center p-4 sm:p-8">
+
+    <div class="bg-white/90 backdrop-blur-sm rounded-[40px] shadow-xl max-w-lg w-full p-8 sm:p-12 text-center border-2 border-pink-100 relative">
+        
+        <!-- Badge Décoratif -->
+        <div class="absolute -top-6 left-1/2 -translate-x-1/2 bg-pink-400 text-white px-6 py-2 rounded-full text-sm font-bold shadow-md">
+            POUR TOI ✨
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-bold text-pink-500 mb-2 mt-4">
+            Ma notif préférée
+        </h1>
+        
+        <p class="text-pink-300 text-sm mb-10 tracking-widest uppercase font-semibold">Spécialement pour Emma</p>
+
+        <!-- Zone de la note -->
+        <div class="min-h-[250px] flex items-center justify-center mb-8 bg-pink-50/50 rounded-3xl p-6 border border-pink-100 shadow-inner">
+            <p id="note-display" class="text-xl sm:text-2xl text-gray-700 leading-relaxed italic"></p>
+        </div>
+
+        <!-- Bouton -->
+        <button onclick="revealNote()" 
+            class="w-full py-4 bg-pink-400 hover:bg-pink-500 text-white rounded-2xl font-bold text-lg shadow-lg shadow-pink-200 transition-all transform active:scale-95 hover:-translate-y-1">
+            Recevoir un mot doux 💌
+        </button>
+        
+        <p class="mt-6 text-gray-400 text-xs font-light">
+            Clique dès que tu as besoin d'un sourire
+        </p>
+    </div>
+
+    <script>
+        const notes = [
+            "Tu es la définition même d'une personne solaire. ☀️",
+            "Même avec un seul œil opérationnel, tu vois plus clair que n'importe qui. 😉",
+            "Ton grain de folie est ma chose préférée chez toi.",
+            "Tout est plus simple, plus fluide, plus beau avec toi.",
+            "Tu es mon petit rayon de soleil, même les jours de pluie.",
+            "Ton intelligence me fascine, et ta naïveté me fait fondre.",
+            "Faire la fête ou s'ennuyer avec toi ? Les deux me vont, tant que c'est avec toi.",
+            "Tu es la seule personne avec qui le silence est agréable.",
+            "Ta maladresse est officiellement la chose la plus mignonne au monde.",
+            "Merci d'être cette femme si drôle (même quand tu ne le fais pas exprès).",
+            "Emma, tu as ce don de rendre chaque instant spécial.",
+            "Une pensée pour ton infection : j'espère que tu retrouveras vite ta vision 4K ! 👁️",
+            "Tu es calme en apparence, mais je connais le petit volcan de folie qui dort en toi.",
+            "S'ennuyer avec toi, c'est déjà une activité passionnante.",
+            "Tu es d'une simplicité qui fait du bien au cœur.",
+            "Ne change jamais ce petit côté tête en l'air, c'est ton charme.",
+            "Tu es la preuve vivante qu'on peut être brillante et un peu perchée à la fois.",
+            "Ta présence est comme un doudou pour mon moral.",
+            "On devrait t'étudier en cours de physique comme source d'énergie solaire.",
+            "J'adore quand tu te sens assez à l'aise pour sortir tes plus grosses bêtises.",
+            "Tu es touchante dans tes moindres maladresses.",
+            "Avec toi, même une promenade au coin de la rue ressemble à une aventure.",
+            "Tu es mon petit miracle de fluidité.",
+            "Ton rire est mon bruit préféré.",
+            "Tu es magnifique, même quand tu plisses l'œil pour essayer de voir.",
+            "C'est fou comme tout devient léger dès que tu arrives.",
+            "Tu es la seule capable d'être ultra stylée et maladroite en même temps.",
+            "Merci d'être si entière, sans filtre, sans jeu.",
+            "Ton calme m'apaise, ta folie m'anime.",
+            "T'as un truc que les autres n'ont pas. C'est indescriptible, c'est juste 'Emma'.",
+            "J'aime ton intelligence qui ne se prend pas au sérieux.",
+            "T'es ma notification favorite, celle que j'attends toujours.",
+            "Même avec ton infection, tu restes la plus belle vue que j'ai aujourd'hui.",
+            "Tu es l'exception qui confirme toutes les règles.",
+            "J'adore ta façon de voir le monde, c'est rafraîchissant.",
+            "Tu es une dose de bonheur pur.",
+            "Parfois je me demande si tu te rends compte à quel point tu es exceptionnelle.",
+            "Ton côté 'enfant' est la plus belle preuve de ton intelligence.",
+            "Je pourrais t'écouter parler de tout et de rien pendant des heures.",
+            "T'es une femme solaire, et j'ai besoin de ma dose de vitamine Emma.",
+            "Ta spontanéité est un cadeau.",
+            "Tu rends l'ordinaire extraordinaire.",
+            "Fais attention aux poteaux quand même, même si c'est drôle quand tu rentres dedans. ❤️",
+            "Ta douceur est une force, ne l'oublie jamais.",
+            "Je n'ai jamais rencontré quelqu'un d'aussi fluide que toi.",
+            "Tu es ma plus belle rencontre de ces derniers mois.",
+            "T'as ce petit grain de folie qui rend la vie moins fade.",
+            "Tes messages sont les seuls qui me font sourire bêtement devant mon écran.",
+            "Hâte que tu retrouves tes deux yeux pour que tu voies à quel point tu rayonnes !",
+            "T'es juste... toi. Et c'est parfait comme ça."
+        ];
+
+        function revealNote() {
+            const display = document.getElementById('note-display');
+            display.classList.remove('fade-in');
+            
+            // Forcer le reflow pour relancer l'animation
+            void display.offsetWidth; 
+            
+            const randomNote = notes[Math.floor(Math.random() * notes.length)];
+            display.textContent = randomNote;
+            display.classList.add('fade-in');
+        }
+
+        // Première note au chargement
+        revealNote();
+    </script>
+</body>
+</html>
